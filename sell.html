@@ -1,0 +1,118 @@
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sell - Apni Dukaan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/sell.css" />
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="main-content">
+      <section class="sell-page">
+        <div>
+          <h1>Sell Your Products</h1>
+          <p style="font-size:0.95rem;color:#475569;margin-top:4px;">
+            Add your Indore shop details and product information below to list an item on Apni Dukaan.
+          </p>
+        </div>
+
+        <div id="sell-success-banner" class="alert-success" style="display:none;margin-top:18px;">
+          <span id="sell-success-text"></span>
+          <a href="products.html" style="font-weight:600;text-decoration:underline;white-space:nowrap;">Go to Products</a>
+        </div>
+
+        <div class="sell-layout">
+          <form id="sell-form" class="card-box" style="display:flex;flex-direction:column;gap:16px;">
+            <h2 style="font-size:1.1rem;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">
+              Add New Product Form
+            </h2>
+
+            <div id="sell-error" class="alert-error" style="display:none;"></div>
+
+            <div class="sell-form-row-2">
+              <div class="form-group">
+                <label for="sell-shop-name">Shop Name</label>
+                <input id="sell-shop-name" type="text" required class="form-input" placeholder="e.g. Sharma General Store" />
+              </div>
+              <div class="form-group">
+                <label for="sell-area">Indore Area</label>
+                <select id="sell-area" class="form-input"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sell-title">Product Name</label>
+              <input id="sell-title" type="text" required class="form-input" placeholder="e.g. Handloom Cotton Kurta" />
+            </div>
+
+            <div class="sell-form-row-3">
+              <div class="form-group">
+                <label for="sell-category">Category</label>
+                <select id="sell-category" class="form-input"></select>
+              </div>
+              <div class="form-group">
+                <label for="sell-price">Price (₹)</label>
+                <input id="sell-price" type="number" min="1" required value="750" class="form-input" style="font-family:'JetBrains Mono',monospace;" />
+              </div>
+              <div class="form-group">
+                <label for="sell-stock">Stock Quantity</label>
+                <input id="sell-stock" type="number" min="1" required value="15" class="form-input" style="font-family:'JetBrains Mono',monospace;" />
+              </div>
+            </div>
+
+            <div class="sell-form-row-2">
+              <div class="form-group">
+                <label for="sell-unit">Pack / Size Info</label>
+                <input id="sell-unit" type="text" value="1 piece · Standard pack" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label for="sell-photo">Product Photo (Optional)</label>
+                <label for="sell-photo" class="upload-box">
+                  <span id="upload-label-text">Upload product photo</span>
+                </label>
+                <input id="sell-photo" type="file" accept="image/*" style="display:none;" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sell-description">Description</label>
+              <textarea id="sell-description" rows="3" required class="form-input" placeholder="Write simple details about your product..."></textarea>
+            </div>
+
+            <div>
+              <button type="submit" class="btn-yellow" style="padding:11px 24px;font-size:0.875rem;">
+                Add Product
+              </button>
+            </div>
+          </form>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card-box">
+              <h2 style="font-size:0.9rem;margin-bottom:12px;">Product Card Preview</h2>
+              <div id="sell-preview-card" class="product-card" style="cursor:default;"></div>
+            </div>
+
+            <div id="seller-listings-card" class="card-box" style="display:none;">
+              <h2 id="seller-listings-title" style="font-size:0.9rem;">Added Products</h2>
+              <ul id="seller-listings-ul" class="seller-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/sell.js"></script>
+  </body>
+</html>

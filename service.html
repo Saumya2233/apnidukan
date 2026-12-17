@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Service - Apni Dukaan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/service.css" />
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="main-content">
+      <section class="service-page">
+        <div>
+          <h1>Customer Service</h1>
+          <p style="font-size:0.95rem;color:#475569;margin-top:4px;">
+            Track your order, read answers to common questions, send a message, or rate our service.
+          </p>
+        </div>
+
+        <div class="card-box">
+          <h2 style="font-size:1.1rem;">Track Your Order</h2>
+          <p style="font-size:0.875rem;color:#475569;margin-top:4px;">
+            Enter your order ID (for example <span style="font-family:'JetBrains Mono',monospace;">AD-1042</span>) to check order status.
+          </p>
+          <form id="track-order-form" class="track-form">
+            <input id="track-order-input" type="text" class="form-input" style="font-family:'JetBrains Mono',monospace;" placeholder="Enter Order ID (e.g. AD-1042)" />
+            <button type="submit" class="btn-dark">Check Status</button>
+          </form>
+          <div id="track-order-result" style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid #f1f5f9;font-size:0.875rem;"></div>
+        </div>
+
+        <div class="card-box" style="display:flex;flex-direction:column;gap:20px;">
+          <div style="border-bottom:1px solid #f1f5f9;padding-bottom:12px;">
+            <h2 style="font-size:1.1rem;">Customer Service Rating &amp; Reviews</h2>
+            <p style="font-size:0.875rem;color:#475569;margin-top:4px;">
+              Share your experience with Apni Dukaan delivery, sellers, and support.
+            </p>
+          </div>
+
+          <div class="rating-layout">
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div id="rating-summary-box" class="rating-summary-box"></div>
+
+              <form id="rating-form" style="border:1px solid #e2e8f0;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:14px;">
+                <h3 style="font-size:1rem;">Rate Our Customer Service</h3>
+
+                <div id="rating-saved-alert" class="alert-success" style="display:none;">
+                  <span>✓ Thank you! Your rating has been added.</span>
+                </div>
+
+                <div>
+                  <span style="display:block;font-size:0.875rem;font-weight:500;color:#334155;margin-bottom:6px;">Select Stars</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div id="star-picker" class="star-row" style="margin-top:0;"></div>
+                    <span id="star-picker-label" style="font-size:0.8rem;font-weight:500;color:#475569;">5 / 5 · Excellent</span>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div class="form-group">
+                    <label for="rat-name">Your Name</label>
+                    <input id="rat-name" type="text" required class="form-input" placeholder="e.g. Neha Tiwari" />
+                  </div>
+                  <div class="form-group">
+                    <label for="rat-aspect">What are you rating?</label>
+                    <select id="rat-aspect" class="form-input">
+                      <option>Delivery Experience</option>
+                      <option>Product Quality</option>
+                      <option>Customer Support</option>
+                      <option>Website Experience</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="rat-comment">Your Feedback</label>
+                  <textarea id="rat-comment" rows="2" required class="form-input" placeholder="Share what you liked or what we can improve..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-yellow" style="width:100%;padding:10px;font-size:0.875rem;">
+                  Submit Rating
+                </button>
+              </form>
+            </div>
+
+            <div>
+              <h3 id="reviews-feed-title" style="font-size:1rem;">Recent Customer Ratings</h3>
+              <div id="reviews-feed" class="reviews-feed"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-two-col">
+          <div class="card-box">
+            <h2 style="font-size:1.1rem;margin-bottom:10px;">Common Questions</h2>
+            <div id="faq-list"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <form id="ticket-form" class="card-box" style="display:flex;flex-direction:column;gap:14px;">
+              <h2 style="font-size:1.1rem;">Send a Help Request</h2>
+
+              <div id="ticket-success" class="alert-success" style="display:none;"></div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="form-group">
+                  <label for="srv-name">Your Name</label>
+                  <input id="srv-name" type="text" required class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label for="srv-contact">Phone or Email</label>
+                  <input id="srv-contact" type="text" required class="form-input" />
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="form-group">
+                  <label for="srv-topic">Topic</label>
+                  <select id="srv-topic" class="form-input">
+                    <option>Order Delivery & Tracking</option>
+                    <option>Return or Replacement</option>
+                    <option>Seller Shop Verification</option>
+                    <option>Payment & COD Query</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="srv-order">Order ID (Optional)</label>
+                  <input id="srv-order" type="text" class="form-input" style="font-family:'JetBrains Mono',monospace;" placeholder="AD-1042" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="srv-message">Message</label>
+                <textarea id="srv-message" rows="3" required class="form-input" placeholder="Write your question or issue here..."></textarea>
+              </div>
+
+              <div>
+                <button type="submit" class="btn-yellow" style="padding:10px 20px;font-size:0.875rem;">
+                  Submit Request
+                </button>
+              </div>
+            </form>
+
+            <div id="tickets-list-card" class="card-box" style="display:none;">
+              <h3 id="tickets-list-title" style="font-size:0.9rem;margin-bottom:8px;">Your Support Requests</h3>
+              <ul id="tickets-list-ul" style="list-style:none;"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/service.js"></script>
+  </body>
+</html>

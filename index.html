@@ -1,0 +1,113 @@
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Apni Dukaan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="main-content">
+      <section class="hero-banner">
+        <div class="hero-inner">
+          <h1>Your city's local shops, now online</h1>
+          <p>
+            Apni Dukaan is an e-commerce website where local shops of Indore bring their products straight to you. Fair prices, trusted sellers and delivery to your door.
+          </p>
+
+          <form id="home-search-form" class="hero-search-form">
+            <input
+              id="home-search-input"
+              type="search"
+              placeholder="Search products, shops..."
+              aria-label="Search products and shops"
+            />
+            <button type="submit">Search</button>
+          </form>
+
+          <a href="products.html" class="shop-now-btn">Shop Now</a>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="card-box">
+          <h2>What our shop does</h2>
+          <p class="about-copy">
+            We connect local vendors and customers in one place. Clothing, home essentials, electronics, snacks and handicrafts are all available on a single website. Every seller is a registered shop, and every product shows a clear photo, price and details.
+          </p>
+
+          <div class="category-row" id="home-category-links">
+            <span class="category-row-label">Browse Categories:</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="card-box">
+          <div class="section-header">
+            <h2>Popular Products</h2>
+            <a href="products.html" id="view-all-link">View all</a>
+          </div>
+          <div id="featured-products-grid" class="products-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        ApniDukaan.renderLayout('home');
+
+        var allProducts = ApniDukaan.getAllProducts();
+        var featured = allProducts.filter(function (p) {
+          return p.featured;
+        }).slice(0, 6);
+
+        var grid = document.getElementById('featured-products-grid');
+        ApniDukaan.renderProductGrid(grid, featured);
+
+        var viewAll = document.getElementById('view-all-link');
+        if (viewAll) {
+          viewAll.textContent = 'View all (' + allProducts.length + ')';
+        }
+
+        var catWrap = document.getElementById('home-category-links');
+        if (catWrap) {
+          ApniDukaan.CATEGORIES.forEach(function (cat) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'category-link-btn';
+            btn.textContent = cat;
+            btn.addEventListener('click', function () {
+              window.location.href = 'products.html?category=' + encodeURIComponent(cat);
+            });
+            catWrap.appendChild(btn);
+          });
+        }
+
+        var searchForm = document.getElementById('home-search-form');
+        var searchInput = document.getElementById('home-search-input');
+        if (searchForm && searchInput) {
+          searchForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var q = searchInput.value.trim();
+            window.location.href = q
+              ? 'products.html?q=' + encodeURIComponent(q)
+              : 'products.html';
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

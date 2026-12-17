@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Apni Dukaan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/register.css" />
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="main-content">
+      <section class="auth-wrapper">
+        <div class="card-box">
+          <h1 class="auth-title">Create your account</h1>
+          <p class="auth-subtitle">
+            Join as a local Indore shopper or register your neighborhood shop.
+          </p>
+
+          <div id="register-error" class="alert-error" style="display:none;margin-bottom:14px;"></div>
+
+          <form id="register-form" class="auth-form">
+            <div class="role-toggle">
+              <button type="button" class="role-btn active" data-role="Customer">Customer Account</button>
+              <button type="button" class="role-btn" data-role="Seller">Seller Account</button>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" type="text" required class="form-input" placeholder="Aarav Sharma" />
+            </div>
+
+            <div class="form-group">
+              <label for="reg-phone">Mobile Number</label>
+              <input id="reg-phone" type="tel" class="form-input" placeholder="98260 12345" />
+            </div>
+
+            <div id="seller-extra-fields" class="seller-fields" style="display:none;">
+              <div class="form-group">
+                <label for="reg-shop">Shop Name</label>
+                <input id="reg-shop" type="text" class="form-input" placeholder="Indore Craft House" />
+              </div>
+              <div class="form-group">
+                <label for="reg-area">Locality</label>
+                <select id="reg-area" class="form-input"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input id="reg-email" type="email" required class="form-input" placeholder="you@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input id="reg-password" type="password" required minlength="4" class="form-input" placeholder="••••••••" />
+            </div>
+
+            <button type="submit" class="btn-yellow" style="width:100%;padding:11px;font-size:0.875rem;">
+              Create Account
+            </button>
+          </form>
+
+          <div class="auth-switch">
+            Already have an account? <a href="login.html">Sign in</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/register.js"></script>
+  </body>
+</html>
